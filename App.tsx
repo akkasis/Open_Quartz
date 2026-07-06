@@ -73,39 +73,42 @@ function App() {
   };
 
   return (
-    <main className="site-marble min-h-screen overflow-hidden text-graphite">
-      <section className="relative min-h-screen px-4 pb-12 pt-0 sm:px-6 lg:px-8">
+    <main className="site-marble site-luxury min-h-screen overflow-hidden text-graphite">
+      <section className="hero-section relative min-h-screen px-4 pb-12 pt-0 sm:px-6 lg:px-8">
         <div className="pointer-events-none absolute inset-0 stone-grid" />
         <header className="marble-nav relative z-10">
           <div className="topbar-inner">
-            <a href="#top" className="flex items-center gap-3" aria-label="Open Quartz">
+            <a href="#top" className="topbar-brand" aria-label="Open Quartz">
               <BrandMark />
               <span className="font-display text-2xl font-semibold tracking-normal">Open Quartz</span>
             </a>
-            <nav className="hidden items-center gap-8 text-sm text-graphite/70 md:flex">
+            <nav className="topbar-nav" aria-label="Основная навигация">
               {navItems.map((item) => (
-                <a className="transition hover:text-graphite" href={`#${item.toLowerCase()}`} key={item}>
+                <a className="liquid-nav-link" href={`#${item.toLowerCase()}`} key={item}>
                   {item}
                 </a>
               ))}
             </nav>
-            <a
-              className="hidden items-center gap-2 rounded-sm border border-graphite/15 bg-white/45 px-4 py-2 text-sm font-medium transition hover:bg-white md:flex"
-              href={contactLinks.phoneHref}
-            >
-              <Phone className="h-4 w-4" />
-              {contactLinks.phone}
-            </a>
+            <div className="topbar-actions">
+              <a className="liquid-nav-link topbar-phone" href={contactLinks.phoneHref}>
+                <Phone className="h-4 w-4" />
+                {contactLinks.phone}
+              </a>
+              <a className="liquid-nav-link topbar-discuss" href="#контакты">
+                Обсудить проект
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
           </div>
         </header>
 
         <div id="top" className="relative z-10 mx-auto grid max-w-7xl gap-10 pt-14 lg:grid-cols-[1.02fr_.98fr] lg:items-end lg:pt-20">
           <div className="w-full max-w-[calc(100vw-2rem)] sm:max-w-3xl">
-            <div className="mb-8 inline-flex items-center gap-3 border-l-2 border-brass bg-white/45 px-4 py-2 text-sm text-graphite/70">
+            <div className="hero-location mb-8 inline-flex items-center gap-3 border-l-2 border-brass bg-white/45 px-4 py-2 text-sm text-graphite/70">
               <MapPin className="h-4 w-4 text-moss" />
               Москва и Московская область
             </div>
-            <h1 className="font-display text-[2.7rem] font-semibold leading-[0.96] tracking-normal text-graphite sm:text-7xl lg:text-8xl">
+            <h1 className="hero-title font-display text-[2.7rem] font-semibold leading-[0.96] tracking-normal text-graphite sm:text-7xl lg:text-8xl">
               <span className="block">Изделия из</span>
               <span className="block">натурального</span>
               <span className="block">камня и кварца</span>
@@ -129,7 +132,7 @@ function App() {
           </div>
 
           <div className="hero-slab relative min-h-[560px] rounded-sm p-4 shadow-slab">
-            <div className="absolute left-6 top-6 z-20 w-36 border border-white/50 bg-white/70 p-2 backdrop-blur">
+            <div className="hero-avatar absolute left-6 top-6 z-20 w-36 border border-white/50 bg-white/70 p-2 backdrop-blur">
               <img src="/assets/open-quartz-avatar.jpg" alt="Open Quartz logo on marble" className="w-full" />
             </div>
             <div className="stone-panel stone-panel-large">
@@ -140,7 +143,7 @@ function App() {
               <span>02</span>
               <strong>Подоконник в тон интерьеру</strong>
             </div>
-            <div className="absolute bottom-5 left-5 right-5 grid grid-cols-3 gap-3 text-xs uppercase tracking-[0.18em] text-white/78">
+            <div className="hero-milestones absolute bottom-5 left-5 right-5 grid grid-cols-3 gap-3 text-xs uppercase tracking-[0.18em] text-white/78">
               <div className="border border-white/25 bg-graphite/40 p-3 backdrop-blur">замер</div>
               <div className="border border-white/25 bg-graphite/40 p-3 backdrop-blur">камень</div>
               <div className="border border-white/25 bg-graphite/40 p-3 backdrop-blur">монтаж</div>
@@ -219,9 +222,9 @@ function App() {
           <h2>Понятный путь от образца до установленной поверхности</h2>
           <p>Страница остается легкой, но клиент сразу видит, что работа не заканчивается на продаже плиты.</p>
         </div>
-        <div className="mt-12 grid gap-px overflow-hidden border border-graphite/10 bg-graphite/10 md:grid-cols-5">
+        <div className="process-grid mt-12 grid gap-px overflow-hidden border border-graphite/10 bg-graphite/10 md:grid-cols-5">
           {process.map((step, index) => (
-            <article className="bg-stonewhite p-6" key={step.title}>
+            <article className="process-card bg-stonewhite p-6" key={step.title}>
               <span className="text-sm text-brass">{String(index + 1).padStart(2, '0')}</span>
               <h3 className="mt-7 font-display text-3xl font-semibold">{step.title}</h3>
               <p className="mt-4 text-sm leading-6 text-graphite/66">{step.description}</p>

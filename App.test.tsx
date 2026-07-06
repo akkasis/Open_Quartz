@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import App from './App';
@@ -7,6 +7,7 @@ describe('Open Quartz landing', () => {
   it('renders the premium stone offer and product categories', () => {
     render(<App />);
 
+    expect(screen.getByRole('main')).toHaveClass('site-luxury');
     expect(screen.getByText('Open Quartz')).toBeInTheDocument();
     expect(screen.getByLabelText('Эмблема Open Quartz')).toBeInTheDocument();
     expect(screen.queryByAltText('Open Quartz logo on marble')).toBeInTheDocument();
@@ -22,6 +23,17 @@ describe('Open Quartz landing', () => {
     expect(screen.getByText('Столешницы')).toBeInTheDocument();
     expect(screen.getByText('Подоконники')).toBeInTheDocument();
     expect(screen.getByText('Камины')).toBeInTheDocument();
+  });
+
+  it('renders a top bar discussion CTA next to the phone action', () => {
+    render(<App />);
+
+    const header = screen.getByRole('banner');
+    const topbarDiscussionLink = within(header).getByRole('link', {
+      name: /^обсудить проект$/i,
+    });
+
+    expect(topbarDiscussionLink).toHaveAttribute('href', '#контакты');
   });
 
   it('submits the contact form to the lead API', async () => {
